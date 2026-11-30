@@ -1,0 +1,10 @@
+{
+  "name": "Remix Meridian Clinic",
+  "description": "Real-time voice AI doctor appointment assistant and clinical scheduling dashboard powered by Deepgram, Sarvam AI, and Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

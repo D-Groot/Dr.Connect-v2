@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(20, 184, 166, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes rowCancelFlash {
+  0% {
+    background-color: rgba(220, 38, 38, 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-row-booked {
+  animation: rowFlash 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-row-cancelled {
+  animation: rowCancelFlash 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-row-booked,
+  .animate-row-cancelled {
+    animation: none;
+  }
+}
